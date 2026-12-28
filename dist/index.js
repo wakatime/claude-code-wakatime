@@ -5867,8 +5867,8 @@ async function main() {
   logger.setLevel(debug === "true" ? 0 /* DEBUG */ : 1 /* INFO */);
   try {
     if (inp) logger.debug(JSON.stringify(inp, null, 2));
-    await new Promise((resolve2) => deps.checkAndInstallCli(resolve2));
     if (shouldSendHeartbeat(inp)) {
+      await new Promise((resolve2) => deps.checkAndInstallCli(resolve2));
       if (await sendHeartbeat(inp)) {
         await updateState(inp);
       }

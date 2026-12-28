@@ -48,9 +48,9 @@ async function main() {
   try {
     if (inp) logger.debug(JSON.stringify(inp, null, 2));
 
-    await new Promise<void>((resolve) => deps.checkAndInstallCli(resolve));
-
     if (shouldSendHeartbeat(inp)) {
+      await new Promise<void>((resolve) => deps.checkAndInstallCli(resolve));
+
       if (await sendHeartbeat(inp)) {
         await updateState(inp);
       }
